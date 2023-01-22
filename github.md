@@ -4,7 +4,7 @@
 
 _TODO_
 
-## リポジトリ作成<a id="setup"></a>
+## リポジトリ作成<a id="repo"></a>
 
 _TODO_
 
