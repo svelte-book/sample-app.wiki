@@ -1,6 +1,6 @@
 # GitHub
 
-## アカウント登録<a id="account"></a>
+## アカウント登録<a id="register"></a>
 
 _TODO_
 
