@@ -58,4 +58,52 @@ https://manage.auth0.com/dashboard/
 
 Auth0との連携には、ここに表示されている [**Domain**]、[**Client ID**]、[**Client Secret**] の情報が必要です。各テキストボックスの右端のアイコンをクリックするとクリップボードにコピーできます。本文に記載があるように、これらをコピーして `.env` に追加してください。
 
-これでAuth0の設定は完了です。
+### (2023/06/11追記) パスワードレス認証のエラー回避<a id="passwordless-workaround"></a>
+
+※こちらの内容は、読者のgakumura様より情報提供頂きました以下の記事を元にしています。この場を借りて御礼申し上げます。
+https://gakumura.hatenablog.com/entry/2023/06/08/210436
+
+正確な時期は不明ですが、2023年5〜6月頃以降に作成したテナントでは、パスワードレス認証メールに記載のURLを開くと以下のようなエラーが出るようになってしまいました。
+
+<img width="640" src="https://github.com/svelte-book/sample-app/assets/703759/089ec052-b368-4175-a635-8a8ba2b51d85">
+
+このエラーを回避するため、以下の手順を実施してください。
+
+まず、Auth0の管理画面の左メニューから [**Applications**] > [**APIs**] をクリックし、API設定ページに遷移します。
+
+<img width="640" src="https://github.com/svelte-book/sample-app/assets/703759/b9987801-627a-4d7a-9f36-bc4a61ea597d">
+
+初期状態で [**Auth0 Management API**] が作成されているはずですので、それをクリックします。開いたページの [**API Explorer**] タブをクリックして、以下のような画面を開きます。
+
+<img width="640" src="https://github.com/svelte-book/sample-app/assets/703759/1200536f-ee76-4e8c-8f22-62a8cd2696c4">
+
+中央に表示される [**Create & Authorize Test Application**] ボタンをクリックします。するとテスト用アプリケーションとそのAPIトークンが生成されます。
+
+<img width="640" src="https://github.com/svelte-book/sample-app/assets/703759/ec7ad004-bb20-4b51-a617-20f6a3c362db">
+
+次に、以下のNode.jsのスクリプトファイルをダウンロードしてください。このスクリプトは、Management APIを呼び出して、パスワードレス認証の挙動を以前と同様のものに設定するコードが記載されています。
+
+<a href="https://github.com/svelte-book/sample-app/blob/main/scripts/patch-auth0-pl.js?raw=true" download="patch-auth0-pl.js">patch-auth0-pl.js</a>
+
+ダウンロードしたスクリプトをテキストエディタで開き、コードの冒頭にある `AUTH0_DOMAIN` と `AUTH0_TOKEN` をAuth0の画面から取得して記載してください。
+
+取得する場所:
+
+<img width="640" src="https://github.com/svelte-book/sample-app/assets/703759/eaead9e4-bff4-4f9f-b645-25f1b23ebd62">
+
+記載例:
+
+```js
+const AUTH0_DOMAIN = 'svelte-book-test20230611.jp.auth0.com';
+const AUTH0_TOKEN = 'eyJh...';
+```
+
+なお、APIトークンは機密情報ですので、外部に公開しないよう取り扱いには注意してください。
+
+記載が完了したらファイルを上書き保存し、以下のように実行してください。
+
+```bash
+$ node patch-auth0-pl.js
+```
+
+`Request succeeded!` と表示されれば、設定変更は完了です。以降は問題なくパスワードレス認証が使えるようになります。
