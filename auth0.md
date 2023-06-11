@@ -83,7 +83,8 @@ https://gakumura.hatenablog.com/entry/2023/06/08/210436
 
 次に、以下のNode.jsのスクリプトファイルをダウンロードしてください。このスクリプトは、Management APIを呼び出して、パスワードレス認証の挙動を以前と同様のものに設定するコードが記載されています。
 
-<a href="https://github.com/svelte-book/sample-app/blob/main/scripts/patch-auth0-pl.js?raw=true" download="patch-auth0-pl.js">patch-auth0-pl.js</a>
+<a href="https://github.com/svelte-book/sample-app/blob/main/scripts/patch-auth0-pl.js?raw=true" download="patch-auth0-pl.js">patch-auth0-pl.js</a><br>
+（ブラウザでファイルが開いてしまう場合は、リンクを右クリック→ファイルを別名で保存 を選択し、ファイル名を `patch-auth0-pl.js` として保存してください。）
 
 ダウンロードしたスクリプトをテキストエディタで開き、コードの冒頭にある `AUTH0_DOMAIN` と `AUTH0_TOKEN` をAuth0の画面から取得して記載してください。
 
